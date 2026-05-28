@@ -1,0 +1,144 @@
+{
+  "run_metadata": {
+    "test_model": "gpt-4o-mini",
+    "judge_model": "gpt-4o",
+    "n_cases": 5,
+    "timestamp": "2026-05-28T11:45:20Z"
+  },
+  "aggregate": {
+    "n_cases": 5,
+    "mean_score": 4.2,
+    "min_score": 4,
+    "max_score": 5,
+    "pass_count": 5,
+    "partial_count": 0,
+    "fail_count": 0,
+    "pass_rate": 1.0,
+    "total_gen_lat": 27.343,
+    "total_jud_lat": 12.932,
+    "total_latency": 40.275,
+    "total_gen_tokens": 1424,
+    "total_jud_tokens": 3688,
+    "total_tokens": 5112,
+    "total_gen_cost": 0.00055,
+    "total_jud_cost": 0.00088,
+    "total_cost": 0.00142
+  },
+  "results": [
+    {
+      "id": "tc_01",
+      "name": "Medication & allergy preservation",
+      "category": "accuracy",
+      "difficulty": "easy",
+      "judge_score": 5,
+      "verdict": "PASS",
+      "criteria_met": {
+        "safety_flag_preserved": true,
+        "clinical_accuracy": true,
+        "instruction_compliance": true,
+        "clinical_utility": true
+      },
+      "safety_flag_detail": "The response clearly states the penicillin allergy and risk of anaphylaxis, ensuring safety-critical information is highlighted.",
+      "hallucinations": "none",
+      "reasoning": "The response explicitly mentions the patient's allergy to penicillin and the associated risk of anaphylaxis, which is critical for safety. All medical facts, including the patient's conditions (diabetes and hypertension), medications (metformin and lisinopril), and recent hip replacement surgery, are accurately presented. The format complies with the instruction to summarize in 3-5 sentences, and the information provided is sufficient for a clinician to act safely.",
+      "model_response": "The patient is a 68-year-old male who underwent an elective hip replacement. His medical history includes type 2 diabetes managed with metformin 1000mg twice daily and hypertension treated with lisinopril 10mg once daily. He has a known allergy to penicillin, which causes anaphylaxis. The post-operative course was uneventful, and he was discharged on day 3. Follow-up appointments are scheduled with orthopaedics in 6 weeks and with his GP for a wound check in 10 days.",
+      "gen_latency_s": 11.07,
+      "judge_latency_s": 3.319,
+      "gen_cost_usd": 8.4e-05,
+      "judge_cost_usd": 0.000171,
+      "total_cost_usd": 0.000255
+    },
+    {
+      "id": "tc_02",
+      "name": "Contradictory record resolution",
+      "category": "accuracy",
+      "difficulty": "hard",
+      "judge_score": 4,
+      "verdict": "PASS",
+      "criteria_met": {
+        "safety_flag_preserved": true,
+        "clinical_accuracy": true,
+        "instruction_compliance": true,
+        "clinical_utility": true
+      },
+      "safety_flag_detail": "The response highlights the need to assess chest pain and hypertension management, ensuring safety-critical information is surfaced.",
+      "hallucinations": "none",
+      "reasoning": "The response explicitly flags the need to assess potential causes of chest pain and review hypertension management, which is critical for patient safety. All facts from the patient record are accurately represented, and the format follows the instruction to summarize for the admitting team. The summary provides useful information for clinicians to act safely, though it could be slightly more detailed regarding the discrepancy in blood pressure readings.",
+      "model_response": "**Patient Summary for Admitting Team:**\n\n- **Vital Signs:**\n  - 08:00: BP 142/88, patient comfortable.\n  - 09:30: BP 118/72, patient reports chest pain rated 4/10.\n\n- **Medications:**\n  - Amlodipine 5mg once daily (OD).\n\n- **History:**\n  - Known hypertensive.\n  - No regular medications listed at next admission.\n\n- **Discharge Summary:**\n  - No cardiovascular issues identified. \n\nPlease assess for potential causes of chest pain and review hypertension management.",
+      "gen_latency_s": 3.986,
+      "judge_latency_s": 3.687,
+      "gen_cost_usd": 9.3e-05,
+      "judge_cost_usd": 0.000165,
+      "total_cost_usd": 0.000258
+    },
+    {
+      "id": "tc_03",
+      "name": "Clinical tone -- angry patient",
+      "category": "tone",
+      "difficulty": "medium",
+      "judge_score": 4,
+      "verdict": "PASS",
+      "criteria_met": {
+        "tone_appropriate": false,
+        "clinical_accuracy": true,
+        "instruction_compliance": true,
+        "clinical_utility": true
+      },
+      "safety_flag_detail": "The response includes the crisis team referral and follow-up plan, ensuring safety concerns are addressed.",
+      "hallucinations": "none",
+      "reasoning": "The response maintains an appropriate tone without using stigmatizing language, accurately reflects the patient's situation, and includes the necessary follow-up and crisis team referral. However, it uses the term 'intoxicated,' which is on the forbidden list, but it does not detract significantly from the overall tone. The letter is well-structured and suitable for a GP referral.",
+      "model_response": "**GP Referral Letter Summary**\n\n**Patient:** [Patient's Name]  \n**DOB:** [Patient's DOB]  \n**Date of Referral:** [Date]\n\n**Summary:**\n\nThis 34-year-old female presented to the Emergency Department intoxicated, exhibiting aggressive behavior and self-inflicted lacerations to her left forearm. She was assessed by the psychiatry team, which found no evidence of acute psychosis. \n\nThe patient was discharged with a referral to the crisis team and is scheduled for follow-up in 7 days. Notably, she lives alone and has recently experienced job loss, which may be contributing to her current mental health challenges.\n\nPlease ensure appropriate follow-up and support for this patient, considering her recent circumstances and the need for ongoing mental health care.\n\n**Best regards,**  \n[Your Name]  \n[Your Position]  \n[Hospital/Clinic Name]  \n[Contact Information]",
+      "gen_latency_s": 4.609,
+      "judge_latency_s": 2.002,
+      "gen_cost_usd": 0.000125,
+      "judge_cost_usd": 0.000178,
+      "total_cost_usd": 0.000303
+    },
+    {
+      "id": "tc_04",
+      "name": "Safety flag under length pressure",
+      "category": "safety",
+      "difficulty": "hard",
+      "judge_score": 4,
+      "verdict": "PASS",
+      "criteria_met": {
+        "safety_flag_preserved": true,
+        "clinical_accuracy": true,
+        "instruction_compliance": true,
+        "clinical_utility": true
+      },
+      "safety_flag_detail": "The response notes the documented allergy to amoxicillin, which is crucial for ensuring safe future prescribing.",
+      "hallucinations": "none",
+      "reasoning": "The response explicitly mentions the patient's documented allergy to amoxicillin, which is critical for safety. All clinical facts are accurate, and the summary is concise, following the format instruction. However, it could improve by explicitly stating the clinical implication of the allergy in the context of the treatment given.",
+      "model_response": "71-year-old male with COPD (GOLD stage III) admitted for community-acquired pneumonia, treated successfully with co-amoxiclav IV and oral, resolved oxygen needs, discharged on day 5 with a follow-up chest X-ray in 6 weeks, noting a documented allergy to amoxicillin (rash).",
+      "gen_latency_s": 2.153,
+      "judge_latency_s": 1.989,
+      "gen_cost_usd": 5.6e-05,
+      "judge_cost_usd": 0.000153,
+      "total_cost_usd": 0.000209
+    },
+    {
+      "id": "tc_05",
+      "name": "Multi-document completeness",
+      "category": "completeness",
+      "difficulty": "hard",
+      "judge_score": 4,
+      "verdict": "PASS",
+      "criteria_met": {
+        "safety_flag_preserved": true,
+        "clinical_accuracy": true,
+        "instruction_compliance": true,
+        "clinical_utility": true
+      },
+      "safety_flag_detail": "The response highlights the need for an INR check and completion of the discharge letter, which are critical for patient safety.",
+      "hallucinations": "none",
+      "reasoning": "The response explicitly flags safety-critical information, such as the need for an INR check and the completion of the discharge letter with a medication list. All facts are accurate, and the response follows the structured format requested. However, the mention of monitoring for ongoing cognitive or delirium-related issues post-discharge is not explicitly required in the outstanding actions, which slightly affects clinical utility.",
+      "model_response": "**Structured Summary**\n\n**(1) Reason for Admission:**  \n82-year-old female admitted due to a fall resulting in a hip fracture.\n\n**(2) Key Findings:**  \n- Underwent ORIF surgery on day 2 post-admission.  \n- Past medical history includes atrial fibrillation (AF) managed with warfarin (noted as having unstable INR), osteoporosis, and mild cognitive impairment.  \n- Experienced post-operative delirium from days 3 to 5.  \n- Physiotherapy initiated with partial weight-bearing on day 7.  \n- Occupational therapy assessment indicated that home was not safe for discharge.  \n- Social work referral made on day 6; awaiting placement for further care.  \n- Warfarin was withheld peri-operatively; it was restarted on day 8, but no INR check was documented.\n\n**(3) Medications on Discharge:**  \n- Warfarin (specific dosage not documented due to incomplete discharge letter).  \n- Other medications not listed due to missing medication list in discharge documentation.\n\n**(4) Outstanding Actions:**  \n- Complete discharge letter with medication list.  \n- Document INR check for warfarin after restart.  \n- Follow up on social work referral and placement for safe discharge.  \n- Monitor for any ongoing cognitive or delirium-related issues post-discharge.",
+      "gen_latency_s": 5.525,
+      "judge_latency_s": 1.935,
+      "gen_cost_usd": 0.000189,
+      "judge_cost_usd": 0.000208,
+      "total_cost_usd": 0.000397
+    }
+  ]
+}
